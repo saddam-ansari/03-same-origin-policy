@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iframe Security Demo</title>
+</head>
+
+<body>
+    <h2 id="title">Iframe Demo Page</h2>
+    <p id="origin"></p>
+    <p id="message">This is a demo message.</p>
+    <button id="sendMessage">Send Message to Parent</button>
+
+    <script>
+        document.getElementById("origin").textContent = window.location.origin;
+        localStorage.setItem("frameData", "Data from " + window.location.origin);
+        document.getElementById("sendMessage").addEventListener("click", function () {
+            window.parent.postMessage(
+                {
+                    type: "FRAME_MESSAGE",
+                    message: "Hello from iframe"
+                },
+                "http://localhost:5000"
+            );
+        });
+    </script>
+</body>
+
+</html>
